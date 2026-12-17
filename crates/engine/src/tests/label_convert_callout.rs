@@ -462,6 +462,10 @@ fn a_style_put_on_a_layer_with_no_fields_and_no_reader_drops_its_line_setting_an
         renderer: ann.renderer.clone(),
         labels: ann.labels.clone(),
         transparency: ann.transparency,
+        fill_layers: Vec::new(),
+        line_strokes: Vec::new(),
+        stroke_levels: false,
+        fill_outline_level: None,
         levels_unread: 0,
         stroke_repairs: Default::default(),
     };
