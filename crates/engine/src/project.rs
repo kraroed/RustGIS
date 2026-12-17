@@ -1248,7 +1248,19 @@ impl StyleItem {
 
 impl PartialEq for StyleItem {
     fn eq(&self, other: &Self) -> bool {
-        let Self { name, geometry, renderer, labels, transparency, fill_layers, line_strokes, stroke_levels, fill_outline_level, levels_unread: _, stroke_repairs: _ } = self;
+        let Self {
+            name,
+            geometry,
+            renderer,
+            labels,
+            transparency,
+            fill_layers,
+            line_strokes,
+            stroke_levels,
+            fill_outline_level,
+            levels_unread: _,
+            stroke_repairs: _,
+        } = self;
         *name == other.name
             && *geometry == other.geometry
             && *renderer == other.renderer
@@ -1803,9 +1815,7 @@ impl Project {
         if parts.contains(&ReadPart::Maps) {
             // Offline snapshots are saved with the project too.
             let layers = self.maps.iter().chain(self.offline_areas.iter().map(|a| &a.data)).flat_map(|map| map.layers.iter());
-            notices.extend(
-                picture_notices(layers.clone(), []).into_iter().map(ReadNotice::from),
-            );
+            notices.extend(picture_notices(layers.clone(), []).into_iter().map(ReadNotice::from));
             notices.extend(style_picture_notices(&self.styles).into_iter().map(ReadNotice::from));
             for (code, text) in crate::style_read_notices(layers.clone(), &self.styles) {
                 notices.push(ReadNotice::loss(code, text));
