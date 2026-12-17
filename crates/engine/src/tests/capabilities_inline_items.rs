@@ -255,6 +255,7 @@ fn a_saved_style_keeps_picture_fill_and_stroke_markers() {
     project.styles = vec![restored];
     let saved = project.saved_text(None).unwrap().0;
     assert!(header(&saved).contains(&"picture-markers".to_string()));
+    assert!(header(&saved).contains(&"style-symbol-layers".to_string()));
     assert!(header(&saved).contains(&"fill-levels".to_string()));
 }
 
