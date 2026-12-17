@@ -1216,17 +1216,17 @@ pub struct StyleItem {
     #[serde(default)]
     pub transparency: f32,
     /// The polygon's stacked fills, or the line's stacked strokes, kept with the style.
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[cfg_attr(feature = "schema", schemars(with = "crate::schema::Open"))]
     pub fill_layers: Vec<rustgis_map::fills::FillLayer>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[cfg_attr(feature = "schema", schemars(with = "crate::schema::Open"))]
     pub line_strokes: Vec<rustgis_map::symbology::LineStroke>,
     /// Whether the layer draws stacked fills and strokes by level.
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub stroke_levels: bool,
     /// The level at which a polygon's outlines draw relative to its fills.
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fill_outline_level: Option<u8>,
     /// How many of its fill levels it was read with other than saved, to be said where it was
     /// read ([`rustgis_map::fills::de_level`]); 0 for a style not read from a file. Not part of
