@@ -1233,7 +1233,7 @@ pub struct StyleItem {
     /// the style: two styles alike but for it are equal.
     #[serde(skip)]
     pub levels_unread: u32,
-    /// Runtime counts of repaired renderer strokes; excluded from saved styles and equality.
+    /// Runtime counts of repaired renderer and stacked strokes; excluded from saved styles and equality.
     #[serde(skip)]
     pub stroke_repairs: rustgis_map::symbology::StrokeRepairs,
 }
