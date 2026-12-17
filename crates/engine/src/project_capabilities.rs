@@ -189,6 +189,9 @@ pub(crate) fn task_capabilities(steps: &[super::TaskStep]) -> Vec<&'static str> 
 fn style_capabilities(styles: &[super::StyleItem]) -> Vec<&'static str> {
     let labels = || styles.iter().flat_map(|s| s.labels.in_order());
     [
+        // Stacked fills and strokes are saved style symbology, not optional decoration.
+        (styles.iter().any(|s| !s.fill_layers.is_empty() || !s.line_strokes.is_empty()
+            || s.stroke_levels || s.fill_outline_level.is_some()), "style-symbol-layers"),
         // Saved symbology keeps its images too.
         (styles.iter().any(|s| s.renderer.has_picture_markers()
             || rustgis_map::fills::fills_have_pictures(&s.fill_layers, |_| true)
