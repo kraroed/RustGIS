@@ -234,10 +234,7 @@ fn a_saved_style_keeps_picture_fill_and_stroke_markers() {
         ..Default::default()
     }];
     source.line_strokes = vec![LineStroke {
-        markers: Some(LineMarkers {
-            mark: LineMark::Marker(Marker::Picture(picture)),
-            ..Default::default()
-        }),
+        markers: Some(LineMarkers { mark: LineMark::Marker(Marker::Picture(picture)), ..Default::default() }),
         ..Default::default()
     }];
     source.stroke_levels = true;
