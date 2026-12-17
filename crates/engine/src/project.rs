@@ -1807,7 +1807,6 @@ impl Project {
                 picture_notices(layers.clone(), []).into_iter().map(ReadNotice::from),
             );
             notices.extend(style_picture_notices(&self.styles).into_iter().map(ReadNotice::from));
-            );
             for (code, text) in crate::style_read_notices(layers.clone(), &self.styles) {
                 notices.push(ReadNotice::loss(code, text));
             }
