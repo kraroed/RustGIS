@@ -1214,6 +1214,19 @@ pub struct StyleItem {
     pub labels: rustgis_map::Labeling,
     #[serde(default)]
     pub transparency: f32,
+    /// The polygon's stacked fills, or the line's stacked strokes, kept with the style.
+    #[serde(default)]
+    #[cfg_attr(feature = "schema", schemars(with = "crate::schema::Open"))]
+    pub fill_layers: Vec<rustgis_map::fills::FillLayer>,
+    #[serde(default)]
+    #[cfg_attr(feature = "schema", schemars(with = "crate::schema::Open"))]
+    pub line_strokes: Vec<rustgis_map::symbology::LineStroke>,
+    /// Whether the layer draws stacked fills and strokes by level.
+    #[serde(default)]
+    pub stroke_levels: bool,
+    /// The level at which a polygon's outlines draw relative to its fills.
+    #[serde(default)]
+    pub fill_outline_level: Option<u8>,
     /// How many of its fill levels it was read with other than saved, to be said where it was
     /// read ([`rustgis_map::fills::de_level`]); 0 for a style not read from a file. Not part of
     /// the style: two styles alike but for it are equal.
@@ -1234,12 +1247,16 @@ impl StyleItem {
 
 impl PartialEq for StyleItem {
     fn eq(&self, other: &Self) -> bool {
-        let Self { name, geometry, renderer, labels, transparency, levels_unread: _, stroke_repairs: _ } = self;
+        let Self { name, geometry, renderer, labels, transparency, fill_layers, line_strokes, stroke_levels, fill_outline_level, levels_unread: _, stroke_repairs: _ } = self;
         *name == other.name
             && *geometry == other.geometry
             && *renderer == other.renderer
             && *labels == other.labels
             && *transparency == other.transparency
+            && *fill_layers == other.fill_layers
+            && *line_strokes == other.line_strokes
+            && *stroke_levels == other.stroke_levels
+            && *fill_outline_level == other.fill_outline_level
     }
 }
 
