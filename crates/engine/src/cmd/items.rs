@@ -137,7 +137,7 @@ pub fn commands() -> Vec<C> {
         C::new("style.add", "Add Style", "Style › Styles", |s, p| {
             let text = read_text(p)?;
             let items = crate::project::style_file_items(&text)?;
-            for notice in crate::project::picture_notices([], items.iter().map(|i| (i.name.as_str(), &i.renderer))) {
+            for notice in crate::project::style_picture_notices(&items) {
                 s.notify_text(notice, false);
             }
             Ok(json!({"added": add_file_styles(s, "Add Style", items)}))
