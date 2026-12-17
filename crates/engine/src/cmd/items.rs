@@ -846,9 +846,9 @@ fn import_styles(s: &mut Session, p: &Value) -> CmdResult {
             line_strokes: l.line_strokes,
             stroke_levels: l.stroke_levels,
             fill_outline_level: l.fill_outline_level,
-            // A style keeps the layer's renderer: its levels, not the layer's own fills' or outlines'.
-            levels_unread: l.levels_unread.in_renderer,
-            stroke_repairs: l.stroke_reads.renderer,
+            // The style now keeps the layer's own fill and stroke stacks as well as its renderer.
+            levels_unread: l.levels_unread.all,
+            stroke_repairs: l.stroke_reads.all,
         })
         .collect();
     if items.is_empty() {
