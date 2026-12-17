@@ -1804,9 +1804,9 @@ impl Project {
             // Offline snapshots are saved with the project too.
             let layers = self.maps.iter().chain(self.offline_areas.iter().map(|a| &a.data)).flat_map(|map| map.layers.iter());
             notices.extend(
-                picture_notices(layers.clone(), self.styles.iter().map(|s| (s.name.as_str(), &s.renderer)))
-                    .into_iter()
-                    .map(ReadNotice::from),
+                picture_notices(layers.clone(), []).into_iter().map(ReadNotice::from),
+            );
+            notices.extend(style_picture_notices(&self.styles).into_iter().map(ReadNotice::from));
             );
             for (code, text) in crate::style_read_notices(layers.clone(), &self.styles) {
                 notices.push(ReadNotice::loss(code, text));
@@ -2855,6 +2855,23 @@ pub(crate) fn picture_notices<'a>(
     styles: impl IntoIterator<Item = (&'a str, &'a rustgis_map::Renderer)>,
 ) -> Vec<NoticeText> {
     picture_notices_by(layers, styles, &|p| rustgis_render::picture_marker_kept_check(p).err())
+}
+
+/// Picture-marker notices for saved styles, including their stacked polygon fills and line strokes.
+pub(crate) fn style_picture_notices(styles: &[StyleItem]) -> Vec<NoticeText> {
+    let layers: Vec<rustgis_map::Layer> = styles
+        .iter()
+        .map(|style| {
+            let mut layer = rustgis_map::Layer::new(0, Dataset::new(style.name.clone(), style.geometry, Vec::new()));
+            layer.renderer = style.renderer.clone();
+            layer.fill_layers = style.fill_layers.clone();
+            layer.line_strokes = style.line_strokes.clone();
+            layer.stroke_levels = style.stroke_levels;
+            layer.fill_outline_level = style.fill_outline_level;
+            layer
+        })
+        .collect();
+    picture_notices(layers.iter(), [])
 }
 
 /// [`picture_notices`], each kept image's refusal given by `check` (the renderer's; a test's own,
