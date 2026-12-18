@@ -1225,10 +1225,10 @@ pub struct StyleItem {
     pub transparency: f32,
     /// The polygon's stacked fills, or the line's stacked strokes, kept with the style.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    #[cfg_attr(feature = "schema", schemars(with = "crate::schema::Open"))]
+    #[cfg_attr(feature = "schema", schemars(with = "Vec<crate::schema::Open>"))]
     pub fill_layers: Vec<rustgis_map::fills::FillLayer>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    #[cfg_attr(feature = "schema", schemars(with = "crate::schema::Open"))]
+    #[cfg_attr(feature = "schema", schemars(with = "Vec<crate::schema::Open>"))]
     pub line_strokes: Vec<rustgis_map::symbology::LineStroke>,
     /// Whether the layer draws stacked fills and strokes by level.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
