@@ -5,9 +5,9 @@ use rustgis_data::{Coord, Dataset, Geometry, GeometryType};
 use serde_json::json;
 
 use crate::Session;
+use rustgis_map::Picture;
 use rustgis_map::fills::{FillLayer, FillPattern};
 use rustgis_map::symbology::{LineMark, LineMarkers, LineStroke, Marker};
-use rustgis_map::Picture;
 
 fn coded(s: &Session, mark: u64, code: LossCode) -> Vec<String> {
     s.notices_since(mark).iter().filter(|n| n.loss() == Some(code)).map(|n| n.text.clone()).collect()
